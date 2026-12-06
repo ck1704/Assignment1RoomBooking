@@ -45,6 +45,8 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Room.cs" />
+    <Compile Include="TeachingSession.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
