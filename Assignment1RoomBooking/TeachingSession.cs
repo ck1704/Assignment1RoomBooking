@@ -20,7 +20,7 @@ namespace Assignment1RoomBooking
         private string[] validFormats = { "yyyy-MM-dd", "dd/MM/yyyy", "d MMM yyyy" };
 
         //initial comstructor
-        protected TeachingSession(string moduleName, int studentCount, List<string> requiredEquipment, string date, string start, string end)
+        public TeachingSession(string moduleName, int studentCount, List<string> requiredEquipment, string date, string start, string end)
         {
             ModuleName = moduleName;
             StudentCount = studentCount;
@@ -35,6 +35,6 @@ namespace Assignment1RoomBooking
         }
 
         //json constructor
-        protected TeachingSession() { }
+        public TeachingSession() { }
     }
 }

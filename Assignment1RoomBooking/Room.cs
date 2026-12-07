@@ -41,5 +41,76 @@ namespace Assignment1RoomBooking
             }
             return true;
         }
+
+        public virtual string GetHeader()
+        {
+            return "This should not appear";
+        }
+    }
+
+    public class StandardRoom : Room
+    {
+        public StandardRoom(string id, string name, int capacity, List<string> availableEquipment)
+        : base(id, name, capacity, availableEquipment)
+        { 
+        }
+        public StandardRoom() : base()
+        {
+        }
+        public override string GetHeader()
+        {
+            return "StandardRoom";
+        }
+    }
+
+    public class ComputerLab : Room
+    {
+        public int WorkstationCount { get; set; }
+
+        public ComputerLab(string id, string name, int capacity, List<string> availableEquipment, int workstationCount)
+            : base(id, name, capacity, availableEquipment)
+        {
+            WorkstationCount = workstationCount;
+        }
+        public ComputerLab() { }// json constructor
+
+        public override bool IsSuitable(TeachingSession session)
+        {
+            if(!base.IsSuitable(session)) return false;
+
+            return WorkstationCount >= session.StudentCount;
+        }
+        public override string GetHeader()
+        {
+            return "ComputerLab";
+        }
+    }
+
+    public class LectureTheatre : Room
+    {
+        public bool HasMicrophoneSystem { get; set; }
+
+        public LectureTheatre(string id, string name, int capacity, List<string> availableEquipment, bool hasMicSystem)
+            : base(id, name, capacity, availableEquipment)
+        {
+            HasMicrophoneSystem = hasMicSystem;
+        }
+
+        public LectureTheatre() { }
+
+        public override bool IsSuitable(TeachingSession session)
+        {
+            if (!base.IsSuitable(session)) return false;
+
+            if(session.StudentCount >= 50 && !HasMicrophoneSystem)
+                return false;
+
+            return true;
+        }
+
+        public override string GetHeader()
+        {
+            return "LectureTheatre";
+        }
     }
 }
