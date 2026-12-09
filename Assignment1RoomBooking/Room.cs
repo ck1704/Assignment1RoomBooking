@@ -46,6 +46,8 @@ namespace Assignment1RoomBooking
         {
             return "This should not appear";
         }
+
+        public string RoomType => GetHeader();
     }
 
     public class StandardRoom : Room
@@ -54,9 +56,7 @@ namespace Assignment1RoomBooking
         : base(id, name, capacity, availableEquipment)
         { 
         }
-        public StandardRoom() : base()
-        {
-        }
+        public StandardRoom() { }
         public override string GetHeader()
         {
             return "StandardRoom";

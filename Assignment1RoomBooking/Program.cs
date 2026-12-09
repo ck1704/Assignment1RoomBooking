@@ -13,7 +13,6 @@ namespace Assignment1RoomBooking
         {
             //initialize database, populate with sample data if empty
             Database _database = new Database();
-            _database.CheckAndSeed();
             BookingSystem _bookingSystem = new BookingSystem(_database);
             TeachingSession ts;
             string id;
@@ -98,11 +97,10 @@ namespace Assignment1RoomBooking
                         {
                             Ascending = false;
                         }
-                        _bookingSystem.SortRoomsByCapacity(Ascending);
-                        ShowRooms(_bookingSystem.GetAllRooms());
+                        ShowRooms(_bookingSystem.SortRoomsByCapacity(Ascending));
                         break;
                     case 6:
-                        if(_bookingSystem.GetAllBookings().Count == 0)
+                        if(_bookingSystem.GetAllBookings().Count != 0)
                         {
                             ShowBookings(_bookingSystem.GetAllBookings());
                         }
@@ -115,6 +113,7 @@ namespace Assignment1RoomBooking
                     case 7:
                         exit = true;
                         Console.WriteLine("Goodbye!");
+                        _database.SaveData();
                         Console.ReadLine();
                         break;
                     default:
