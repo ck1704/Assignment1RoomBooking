@@ -1,4 +1,4 @@
 <Solution>
   <Project Path="Assignment1RoomBooking/Assignment1RoomBooking.csproj" Id="014fa265-f1f6-461e-9931-8c7bd0c8a6a1" />
-  <Project Path="TestProject/TestProject.csproj" />
+  <Project Path="UnitTestProject1/BookingSystemTests.csproj" Id="a27c7a5a-8e18-47b9-9dc1-b5451dc9e909" />
 </Solution>
