@@ -79,7 +79,7 @@ namespace Assignment1RoomBooking
 
             //2. check all existing bookings for this room to ensure no overlap
             foreach (Booking existBooking in _database.GetBookings())
-                if (existBooking.RoomId.Equals(roomID, StringComparison.OrdinalIgnoreCase))
+                if (existBooking.RoomId.Equals(roomID, StringComparison.OrdinalIgnoreCase)) // only check bookings for this room
                     if (existBooking.OverlapsWith(session)) return false; // conflict found
 
             //3. all checks passed, create and save booking

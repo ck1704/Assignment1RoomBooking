@@ -16,6 +16,7 @@ namespace Assignment1RoomBooking
 
         }
 
+        //used for test data
         private void SeedSampleData()
         {
             _rooms.Add(new StandardRoom("R101", "North Seminar Room", 30, new List<string> { "Projector", "Whiteboard" }));
@@ -51,6 +52,11 @@ namespace Assignment1RoomBooking
 
             _bookings.Add(b);
             return true;
+        }
+
+        internal void CheckAndSeed()
+        {
+            if (_rooms.Count == 0) SeedSampleData();
         }
     }
 }
