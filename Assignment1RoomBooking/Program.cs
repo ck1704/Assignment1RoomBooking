@@ -13,7 +13,8 @@ namespace Assignment1RoomBooking
         {
             //initialize database, populate with sample data if empty
             Database _database = new Database();
-            BookingSystem _bookingSystem = new BookingSystem(_database);
+            ActivityLogger _logger = new ActivityLogger();
+            BookingSystem _bookingSystem = new BookingSystem(_database, _logger);
             TeachingSession ts;
             string id;
             bool exit = false;
